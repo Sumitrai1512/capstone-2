@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { userContext } from "../context/UserProvider";
 import { set } from "react-hook-form";
 
+<<<<<<< HEAD
 const LOGOUT_URL = "http://localhost:8080/api/auth/logout";
 const REFRESH_URL = "http://localhost:8080/api/auth/refresh";
 
@@ -77,6 +78,29 @@ export default function useIdleLogout(idleTimeout = 5000, refreshInterval = 10 *
             }
         }
 
+=======
+export default function useIdleLogout(timeout = 50000) {
+    const navigate = useNavigate();
+    const {setStatus} = useContext(userContext)
+    useEffect(() => {
+        let timer;
+        
+        const resetTimer = () => {
+            clearTimeout(timer);
+            timer = setTimeout(logout, timeout)
+        }
+
+        const logout = () => {
+            // clear auth data
+            localStorage.removeItem("token")
+            localStorage.removeItem("user")
+
+            alert("You were logged out due to inactivity")
+            setStatus(true);
+            navigate("/loginform")
+        }
+
+>>>>>>> 49691c2 (CSS of login and signup form)
         // Event that reset timer
         const events = ["mousemove", "keydown", "click", "scroll"]
 
@@ -84,6 +108,7 @@ export default function useIdleLogout(idleTimeout = 5000, refreshInterval = 10 *
             window.addEventListener(event, resetTimer)
         })
 
+<<<<<<< HEAD
         resetIdleTimer(); // start timer immediately
         refreshTimer = setInterval(handleRefresh, refreshInterval)
 
@@ -95,4 +120,16 @@ export default function useIdleLogout(idleTimeout = 5000, refreshInterval = 10 *
             })
         }
     }, [navigate, idleTimeout])
+=======
+        resetTimer(); // start timer immediately
+
+
+        return () => {
+            clearTimeout(timer);
+            events.forEach((event) => {
+                window.removeEventListener(event, resetTimer);
+            })
+        }
+    }, [navigate, timeout])
+>>>>>>> 49691c2 (CSS of login and signup form)
 }

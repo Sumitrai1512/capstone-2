@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React from "react"
 import NavBar from "../components/layout/NavBar"
 
@@ -138,6 +139,16 @@ const HomePage = () => {
                 }
             `}</style>
         </div>
+=======
+import NavBar from "../components/layout/NavBar"
+
+
+const HomePage = () => {
+    
+    return (
+        
+        <NavBar />
+>>>>>>> 49691c2 (CSS of login and signup form)
     )
 }
 

@@ -17,8 +17,13 @@ export const signupSchema = z.object({
 
   userId: z
     .string()
+<<<<<<< HEAD
     .nonempty("User name is required")
     .min(2, "User name must be at least 2 characters"),
+=======
+    .nonempty("UserId is required")
+    .min(2, "UserId must be at least 2 characters"),
+>>>>>>> 49691c2 (CSS of login and signup form)
 
   email: z
     .string()

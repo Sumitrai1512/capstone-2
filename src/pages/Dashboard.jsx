@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React, { useContext } from "react"
 import NavBar from "../components/layout/NavBar"
 import UserDetails from "../components/common/UserDetails"
@@ -64,6 +65,16 @@ const Dashboard = () => {
                 </div>
             </div>
         </div>
+=======
+import NavBar from "../components/layout/NavBar"
+import useIdleLogout from "../hooks/useIdleLogout"
+
+
+const Dashboard = () => {
+useIdleLogout(50000)
+    return (
+        <NavBar />
+>>>>>>> 49691c2 (CSS of login and signup form)
     )
 }
 

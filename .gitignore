@@ -1,4 +1,9 @@
+<<<<<<< HEAD
 node_modules
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 49691c2 (CSS of login and signup form)
 # Logs
 logs
 *.log
@@ -8,6 +13,10 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+<<<<<<< HEAD
+=======
+node_modules
+>>>>>>> 49691c2 (CSS of login and signup form)
 dist
 dist-ssr
 *.local
@@ -22,3 +31,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+<<<<<<< HEAD
+=======
+>>>>>>> 6b5ccb7b9e0ce364d78474b7324826167f948238
+>>>>>>> 49691c2 (CSS of login and signup form)

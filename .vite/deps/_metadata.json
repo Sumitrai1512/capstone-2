@@ -1,48 +1,80 @@
 {
+<<<<<<< HEAD
   "hash": "bf137efe",
   "configHash": "6dd4deb8",
   "lockfileHash": "277bcb9f",
   "browserHash": "9e7986ba",
+=======
+  "hash": "3baba626",
+  "configHash": "6dd4deb8",
+  "lockfileHash": "0a6bd026",
+  "browserHash": "4f89ce50",
+>>>>>>> 49691c2 (CSS of login and signup form)
   "optimized": {
     "react": {
       "src": "../../node_modules/react/index.js",
       "file": "react.js",
+<<<<<<< HEAD
       "fileHash": "d402ecdf",
+=======
+      "fileHash": "75dddc33",
+>>>>>>> 49691c2 (CSS of login and signup form)
       "needsInterop": true
     },
     "react-dom/client": {
       "src": "../../node_modules/react-dom/client.js",
       "file": "react-dom_client.js",
+<<<<<<< HEAD
       "fileHash": "6e0c2037",
+=======
+      "fileHash": "a1c1d204",
+>>>>>>> 49691c2 (CSS of login and signup form)
       "needsInterop": true
     },
     "react-router-dom": {
       "src": "../../node_modules/react-router-dom/dist/index.mjs",
       "file": "react-router-dom.js",
+<<<<<<< HEAD
       "fileHash": "5c2d53f3",
+=======
+      "fileHash": "fd4d8ee1",
+>>>>>>> 49691c2 (CSS of login and signup form)
       "needsInterop": false
     },
     "react-hook-form": {
       "src": "../../node_modules/react-hook-form/dist/index.esm.mjs",
       "file": "react-hook-form.js",
+<<<<<<< HEAD
       "fileHash": "ccecde9f",
+=======
+      "fileHash": "c7796dfb",
+>>>>>>> 49691c2 (CSS of login and signup form)
       "needsInterop": false
     },
     "@hookform/resolvers/zod": {
       "src": "../../node_modules/@hookform/resolvers/zod/dist/zod.mjs",
       "file": "@hookform_resolvers_zod.js",
+<<<<<<< HEAD
       "fileHash": "d5ccea59",
+=======
+      "fileHash": "08dfe523",
+>>>>>>> 49691c2 (CSS of login and signup form)
       "needsInterop": false
     },
     "axios": {
       "src": "../../node_modules/axios/index.js",
       "file": "axios.js",
+<<<<<<< HEAD
       "fileHash": "05428bf4",
+=======
+      "fileHash": "0d9d636d",
+>>>>>>> 49691c2 (CSS of login and signup form)
       "needsInterop": false
     },
     "zod": {
       "src": "../../node_modules/zod/index.js",
       "file": "zod.js",
+<<<<<<< HEAD
       "fileHash": "6a4822f5",
       "needsInterop": false
     },
@@ -50,6 +82,9 @@
       "src": "../../node_modules/react-toastify/dist/index.mjs",
       "file": "react-toastify.js",
       "fileHash": "af329c2c",
+=======
+      "fileHash": "ac6a4e61",
+>>>>>>> 49691c2 (CSS of login and signup form)
       "needsInterop": false
     }
   },
