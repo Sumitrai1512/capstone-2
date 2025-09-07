@@ -8,7 +8,7 @@ import { loginScheme } from '../../validations/loginSchema';
 import NavBar from '../layout/NavBar';
 
 const LoginForm = () => {
-  const { serverError, setServerError, setLoading, setButtonStatus } = useContext(userContext);
+  const { serverError, setServerError, setLoading, setButtonStatus, setUser } = useContext(userContext);
   const navigate = useNavigate();
 
   const {
@@ -24,7 +24,7 @@ const LoginForm = () => {
     },
   });
 
-  const onSubmit = (data) => loginUser(data, navigate, setServerError, setLoading, setButtonStatus);
+  const onSubmit = (data) => loginUser(data, navigate, setServerError, setLoading, setButtonStatus, setUser);
 
   return (
     <>

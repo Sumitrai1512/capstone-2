@@ -4,23 +4,35 @@ import { userContext } from "../context/UserProvider";
 import { set } from "react-hook-form";
 
 const LOGOUT_URL = "http://localhost:8080/api/auth/logout";
+const REFRESH_URL = "http://localhost:8080/api/auth/refresh";
 
-export default function useIdleLogout(timeout = 5000) {
+export default function useIdleLogout(idleTimeout = 5000, refreshInterval = 10 * 60 * 1000) {
     const navigate = useNavigate();
     const { setButtonStatus } = useContext(userContext)
-    useEffect(() => {
-        let timer;
 
-        const resetTimer = () => {
-            clearTimeout(timer);
-            timer = setTimeout(logout, timeout)
+    useEffect(() => {
+        let idleTimer;
+        let refreshTimer;
+
+        // Reset Idle timer
+        const resetIdleTimer = () => {
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(handleLogout, idleTimeout)
         }
 
-        const logout = () => {
+        const handleLogout = async () => {
             //  send logout request to backend
-            // await axios.post(LOGOUT_URL, {
-            //   refreshToken,
-            // });
+            try {
+                const refreshToken = localStorage.getItem("refreshToken") || sessionStorage.getItem("refreshToken")
+
+                if(refreshToken) {
+                    await axios.post(LOGOUT_URL, {
+                      refreshToken,
+                    });
+                }
+            } catch(err) {
+                console.log("Logout request Failed", err)
+            }
 
             // clear auth data
             localStorage.removeItem("accessToken")
@@ -33,6 +45,37 @@ export default function useIdleLogout(timeout = 5000) {
             navigate("/loginform")
         }
 
+
+        // Refresh token if user is active
+        const handleRefresh = async () => {
+            try {
+                const refreshToken = localStorage.getItem("refreshToken") || sessionStorage.getItem("refreshToken")
+
+                if(!refreshToken) {
+                    return;
+                }
+
+                const res = await axios.post(REFRESH_URL, {refreshToken})
+
+                if(res.status === 200) {
+                    const {accessToken, refreshToken: newRefresh} = res.data 
+
+                    // update tokens in storage
+                    if(localStorage.getItem("refreshToken")) {
+                        localStorage.setItem("accessToken", accessToken);
+                        localStorage.setItem("refreshToken", newRefresh);
+                    } else {
+                        sessionStorage.setItem("accessToken", accessToken)
+                        sessionStorage.setItem("refreshToken", newRefresh)
+                    }
+
+
+                }
+            } catch(err) {
+                handleLogout();
+            }
+        }
+
         // Event that reset timer
         const events = ["mousemove", "keydown", "click", "scroll"]
 
@@ -40,14 +83,15 @@ export default function useIdleLogout(timeout = 5000) {
             window.addEventListener(event, resetTimer)
         })
 
-        resetTimer(); // start timer immediately
-
+        resetIdleTimer(); // start timer immediately
+        refreshTimer = setInterval(handleRefresh, refreshInterval)
 
         return () => {
-            clearTimeout(timer);
+            clearTimeout(idleTimer);
+            clearInterval(refreshTimer);
             events.forEach((event) => {
-                window.removeEventListener(event, resetTimer);
+                window.removeEventListener(event, resetIdleTimer);
             })
         }
-    }, [navigate, timeout])
+    }, [navigate, idleTimeout])
 }

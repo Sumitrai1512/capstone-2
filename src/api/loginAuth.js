@@ -3,13 +3,15 @@ import { toast } from "react-toastify";
 import { loginResponse } from "../dummy/response";
 
 const API_URL = "http://localhost:8080/api/auth/login";
+const REFRESH_URL = "http://localhost:8080/api/auth/refresh";
 
 export async function loginUser(
     data,
     navigate,
     setServerError,
     setLoading,
-    setButtonStatus
+    setButtonStatus,
+    setUser
 ) {
     try {
         setButtonStatus("signup");
@@ -33,8 +35,28 @@ export async function loginUser(
                 sessionStorage.setItem("refreshToken", refreshToken);
             }
 
+            
+
+            // Immediately fetch user details using refreshToken
+            try {
+                const refreshRes = await axios.post(REFRESH_URL, {
+                    refreshToken: refreshToken
+                });  
+
+                if(refreshRes.status === 200) {
+                    const user = refreshRes.data;
+
+                    setUser(user)
+                    console.log("User details loaded:", user)
+                }
+            } catch(refreshError) {
+                console.log("User details fetch failed", refreshError)
+                toast.error("Could not fetch user details. Please login again")
+            }
+
             toast.success("Login successful!");
             navigate("/work");
+
         } else {
             throw {
                 response: response
