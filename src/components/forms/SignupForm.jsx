@@ -33,7 +33,7 @@ const SignupForm = () => {
       <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 pt-24">
         <form
           onSubmit={handleSubmit((data) =>
-            onSubmitSignup(data, navigate, setSuggestions)
+            onSubmitSignup(data, navigate, setSuggestions, setButtonStatus)
           )}
           noValidate
           className="bg-white/80 backdrop-blur-md p-10 rounded-2xl shadow-xl w-full max-w-2xl animate-fade-in grid grid-cols-2 gap-6"
@@ -102,7 +102,7 @@ const SignupForm = () => {
             {/* Suggestions */}
             {suggestions.length > 0 && (
               <div className="mt-2">
-                <p className="text-gray-600 text-sm">Try one of these:</p>
+                <p className="text-red-500 text-sm">UserId already exists! Try one of these:</p>
                 <ul className="list-disc list-inside text-blue-600">
                   {suggestions.map((s, i) => (
                     <li key={i}>{s}</li>

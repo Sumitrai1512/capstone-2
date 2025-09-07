@@ -1,5 +1,6 @@
 import React, { createContext, useState } from "react";
 import { useNavigate } from 'react-router-dom'
+import { userLogout } from "../api/userLogout";
 export const userContext = createContext();
 
 export const UserProvider = ({ children }) => {
@@ -14,6 +15,7 @@ export const UserProvider = ({ children }) => {
 
     function handleLogin() {
         setButtonStatus("signup")
+        setSuggestions([])
         navigate('/loginform')
 
     }
@@ -25,14 +27,12 @@ export const UserProvider = ({ children }) => {
 
     function handleLogout() {
         // remove the session (token) and navigate to the login page
-        setButtonStatus("loginSignup");
-        console.log("Logout")
-        navigate('/')
+        userLogout(navigate, setButtonStatus)
     }
 
 
     return (
-        <userContext.Provider value={{ handleLogin, handleSignup, handleLogout, buttonStatus, setButtonStatus, setServerError, setLoading, suggestions, setSuggestions }}>
+        <userContext.Provider value={{ handleLogin, handleSignup, handleLogout, buttonStatus, setButtonStatus, serverError, setServerError, setLoading, suggestions, setSuggestions }}>
             {children}
         </userContext.Provider>
     )

@@ -3,24 +3,33 @@ import { useNavigate } from "react-router-dom";
 import { userContext } from "../context/UserProvider";
 import { set } from "react-hook-form";
 
-export default function useIdleLogout(timeout = 50000) {
+const LOGOUT_URL = "http://localhost:8080/api/auth/logout";
+
+export default function useIdleLogout(timeout = 5000) {
     const navigate = useNavigate();
-    const {setStatus} = useContext(userContext)
+    const { setButtonStatus } = useContext(userContext)
     useEffect(() => {
         let timer;
-        
+
         const resetTimer = () => {
             clearTimeout(timer);
             timer = setTimeout(logout, timeout)
         }
 
         const logout = () => {
+            //  send logout request to backend
+            // await axios.post(LOGOUT_URL, {
+            //   refreshToken,
+            // });
+
             // clear auth data
-            localStorage.removeItem("token")
-            localStorage.removeItem("user")
+            localStorage.removeItem("accessToken")
+            localStorage.removeItem("refreshToken")
+            sessionStorage.removeItem("accessToken");
+            sessionStorage.removeItem("refreshToken");
 
             alert("You were logged out due to inactivity")
-            setStatus(true);
+            setButtonStatus("signup");
             navigate("/loginform")
         }
 

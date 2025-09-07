@@ -3,7 +3,7 @@ import useIdleLogout from "../hooks/useIdleLogout"
 
 
 const Dashboard = () => {
-useIdleLogout(50000)
+useIdleLogout(10000)
     return (
         <NavBar />
     )

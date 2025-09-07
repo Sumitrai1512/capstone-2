@@ -8,7 +8,7 @@ import { loginScheme } from '../../validations/loginSchema';
 import NavBar from '../layout/NavBar';
 
 const LoginForm = () => {
-  const { setServerError, setLoading, setButtonStatus } = useContext(userContext);
+  const { serverError, setServerError, setLoading, setButtonStatus } = useContext(userContext);
   const navigate = useNavigate();
 
   const {
@@ -44,6 +44,9 @@ const LoginForm = () => {
             Login
           </h2>
 
+          {serverError === "Too many failed attempts. Your account is temporary locked" && <p className="text-red-500 text-sm mt-1 animate-fade-in">{serverError}</p>}
+
+
           {/* UserId */}
           <div className="mb-6">
             <label htmlFor="userId" className="block text-gray-700 font-semibold mb-2">
@@ -59,6 +62,8 @@ const LoginForm = () => {
               {...register('userId')}
             />
             {errors.userId && <p className="text-red-500 text-sm mt-1 animate-fade-in">{errors.userId.message}</p>}
+            {serverError === "User not found. Please sign up first." && <p className="text-red-500 text-sm mt-1 animate-fade-in">{serverError}</p>}
+
           </div>
 
           {/* Password */}
@@ -76,6 +81,7 @@ const LoginForm = () => {
               {...register('password')}
             />
             {errors.password && <p className="text-red-500 text-sm mt-1 animate-fade-in">{errors.password.message}</p>}
+            {serverError === "Incorrect password. Try again." && <p className="text-red-500 text-sm mt-1 animate-fade-in">{serverError}</p>}
           </div>
 
           {/* Remember Me */}
