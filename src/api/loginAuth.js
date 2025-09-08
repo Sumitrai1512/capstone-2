@@ -3,7 +3,8 @@ import { toast } from "react-toastify";
 import { loginResponse } from "../dummy/response";
 
 const API_URL = "http://localhost:8080/api/auth/login";
-const REFRESH_URL = "http://localhost:8080/api/auth/refresh";
+const ACCESS_URL = "http://localhost:8080/api/auth/user";
+
 
 export async function loginUser(
     data,
@@ -37,14 +38,16 @@ export async function loginUser(
 
             
 
-            // Immediately fetch user details using refreshToken
+            // Immediately fetch user details using accessToken 
             try {
-                const refreshRes = await axios.post(REFRESH_URL, {
-                    refreshToken: refreshToken
+                const accessRes = await axios.post(ACCESS_URL, {
+                    headers: {
+                        'Authorization': `${tokenType || "Bearer"} ${accessToken}`
+                    }
                 });  
 
-                if(refreshRes.status === 200) {
-                    const user = refreshRes.data;
+                if(accessRes.status === 200) {
+                    const user = accessRes.data;
 
                     setUser(user)
                     console.log("User details loaded:", user)
