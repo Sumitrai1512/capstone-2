@@ -67,11 +67,7 @@ export const loginResponse = {
   success: {
     status: 200,
     data: {
-      accessToken:
-        "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJzaWRoOTg1OSIsImlhdCI6MTc1Njk2NTQ1NiwiZXhwIjoxNzU2OTY2MzU2fQ.qvEpcBeRzGCZcHiLfcg-R6Q-_IfTgGsrV4uKBSJ-RLqKk7NePRUj-eaLPUXsC3HMkCFHnigCwpB6wrmz-47W5Q",
-      refreshToken:
-        "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJzaWRoOTg1OSIsImlhdCI6MTc1Njk2NTQ1NiwiZXhwIjoxNzU3NTcwMjU2fQ.2cNiB_NmVof4ovrIajRSqScTiqmWNlr1PyuFyvLdQARFwpGde-DqdpgdjMp3ZXRj4UUvSNRMDrSdSNFCeFT8_w",
-      tokenType: "Bearer",
+      
     },
   },
 
