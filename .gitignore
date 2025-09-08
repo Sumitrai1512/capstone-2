@@ -1,6 +1,4 @@
 node_modules
-.next/
-.yarn/
 # Logs
 logs
 *.log

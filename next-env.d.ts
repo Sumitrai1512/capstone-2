@@ -1,5 +1,9 @@
 /// <reference types="next" />
 /// <reference types="next/image-types/global" />
+<<<<<<< HEAD
+=======
+/// <reference types="next/navigation-types/compat/navigation" />
+>>>>>>> 05e49620ee7f21c3419f28a834748c93bb25b512
 /// <reference path="./.next/types/routes.d.ts" />
 
 // NOTE: This file should not be edited
