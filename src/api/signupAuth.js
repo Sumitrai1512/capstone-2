@@ -5,9 +5,9 @@ const API_URL = "http://localhost:8080/api/signup";
 
 export async function onSubmitSignup(data, navigate, setSuggestions, setButtonStatus) {
     try {
-        // const response = await axios.post(API_URL, data);
+        const response = await axios.post(API_URL, data);
         
-        const response = signupResponse.success;
+        // const response = signupResponse.success;
         // const response = signupResponse.userExists;
         // const response = signupResponse.validationError;
         // const response = signupResponse.notFound;

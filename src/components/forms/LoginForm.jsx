@@ -8,7 +8,7 @@ import { loginScheme } from '../../validations/loginSchema';
 import NavBar from '../layout/NavBar';
 
 const LoginForm = () => {
-  const { serverError, setServerError, setLoading, setButtonStatus, setUser } = useContext(userContext);
+  const { serverError, setServerError, setLoading, setButtonStatus, setUser, setErrorMessage, errorMessage} = useContext(userContext);
   const navigate = useNavigate();
 
   const {
@@ -24,7 +24,7 @@ const LoginForm = () => {
     },
   });
 
-  const onSubmit = (data) => loginUser(data, navigate, setServerError, setLoading, setButtonStatus, setUser);
+  const onSubmit = (data) => loginUser(data, navigate, setServerError, setLoading, setButtonStatus, setUser, setErrorMessage);
 
   return (
     <>
@@ -62,7 +62,7 @@ const LoginForm = () => {
               {...register('userId')}
             />
             {errors.userId && <p className="text-red-500 text-sm mt-1 animate-fade-in">{errors.userId.message}</p>}
-            {serverError === "User not found. Please sign up first." && <p className="text-red-500 text-sm mt-1 animate-fade-in">{serverError}</p>}
+            {serverError === "User not found. Please sign up first." && <p className="text-red-500 text-sm mt-1 animate-fade-in">{errorMessage}</p>}
 
           </div>
 
@@ -81,7 +81,7 @@ const LoginForm = () => {
               {...register('password')}
             />
             {errors.password && <p className="text-red-500 text-sm mt-1 animate-fade-in">{errors.password.message}</p>}
-            {serverError === "Incorrect password. Try again." && <p className="text-red-500 text-sm mt-1 animate-fade-in">{serverError}</p>}
+            {serverError === "Incorrect password. Try again." && <p className="text-red-500 text-sm mt-1 animate-fade-in">{errorMessage}</p>}
           </div>
 
           {/* Remember Me */}

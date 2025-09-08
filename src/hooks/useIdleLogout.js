@@ -56,6 +56,7 @@ export default function useIdleLogout(idleTimeout = 5000, refreshInterval = 10 *
                 }
 
                 const res = await axios.post(REFRESH_URL, {refreshToken})
+                console.log("Token refreshed", res);
 
                 if(res.status === 200) {
                     const {accessToken, refreshToken: newRefresh} = res.data 

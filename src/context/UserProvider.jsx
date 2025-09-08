@@ -9,6 +9,9 @@ export const UserProvider = ({ children }) => {
     const [suggestions, setSuggestions] = useState([])
     const [loading, setLoading] = useState(false)
     const [user, setUser] = useState(null)
+    const [errorMessage, setErrorMessage] = useState(null);
+
+
     const navigate = useNavigate()
 
 
@@ -32,7 +35,7 @@ export const UserProvider = ({ children }) => {
 
 
     return (
-        <userContext.Provider value={{ handleLogin, handleSignup, handleLogout, buttonStatus, setButtonStatus, serverError, setServerError, setLoading, suggestions, setSuggestions, user, setUser }}>
+        <userContext.Provider value={{ handleLogin, handleSignup, handleLogout, buttonStatus, setButtonStatus, serverError, setServerError, setLoading, suggestions, setSuggestions, user, setUser, errorMessage, setErrorMessage }}>
             {children}
         </userContext.Provider>
     )
