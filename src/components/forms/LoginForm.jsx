@@ -41,7 +41,7 @@ const LoginForm = () => {
           }}
         >
           <h2 className="text-3xl font-extrabold mb-8 text-center text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 animate-slide-down">
-            Login
+            Log In
           </h2>
 
           {serverError === "Too many failed attempts. Your account is temporary locked" && <p className="text-red-500 text-sm mt-1 animate-fade-in">{serverError}</p>}
@@ -50,7 +50,7 @@ const LoginForm = () => {
           {/* UserId */}
           <div className="mb-6">
             <label htmlFor="userId" className="block text-gray-700 font-semibold mb-2">
-              UserId
+              User Id
             </label>
             <input
               type="text"
