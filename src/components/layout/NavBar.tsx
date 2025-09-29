@@ -34,7 +34,7 @@ const NavBar: React.FC = () => {
   };
 
   return (
-    <div className="fixed top-0 left-0 w-full flex items-center justify-between px-8 py-4 bg-white/95 backdrop-blur-xl shadow-xl border-b border-gray-200/50 z-50 transition-all duration-300 rounded-b-2xl mx-4 mt-2" style={{width: 'calc(100% - 2rem)'}}>
+    <div className="fixed top-0 left-0 w-full flex items-center justify-between px-6 py-4 bg-white/80 backdrop-blur-md z-50 transition-all duration-300">
       <div className="transform hover:scale-105 transition-transform duration-300">
         <ImageLogo />
       </div>
@@ -48,10 +48,10 @@ const NavBar: React.FC = () => {
               </>
             )}
             {buttonStatus === 'login' && (
-              <Button title="Log In" onClick={handleLogin} />
+              <Button title="Sign Up" onClick={handleSignup} />
             )}
             {buttonStatus === 'signup' && (
-              <Button title="Sign Up" onClick={handleSignup} />
+              <Button title="Log In" onClick={handleLogin} />
             )}
           </>
         ) : (
