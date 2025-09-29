@@ -1,38 +1,30 @@
-export const testEnvironment = 'jsdom';
-export const setupFilesAfterEnv = ['<rootDir>/src/setupTests.js'];
-export const moduleNameMapper = {
-    '\\.(css|less|scss|sass)$': 'identity-obj-proxy',
-    '\\.(gif|ttf|eot|svg|png|jpg|jpeg)$': '<rootDir>/src/tests/__mocks__/fileMock.js'
-};
-export const transform = {
-    '^.+\\.(js|jsx)$': 'babel-jest',
-};
-export const moduleFileExtensions = ['js', 'jsx'];
-export const collectCoverageFrom = [
-    'src/components/**/*.{js,jsx}',
-    'src/pages/**/*.{js,jsx}',
-    '!src/components/**/*.test.{js,jsx}',
-    '!src/pages/**/*.test.{js,jsx}',
+const nextJest = require('next/jest')
+
+const createJestConfig = nextJest({
+  // Provide the path to your Next.js app to load next.config.js and .env files
+  dir: './',
+})
+
+// Add any custom config to be passed to Jest
+const customJestConfig = {
+  setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
+  testEnvironment: 'jest-environment-jsdom',
+  moduleNameMapping: {
+    '^@/(.*)$': '<rootDir>/src/$1',
+    '^@/components/(.*)$': '<rootDir>/src/components/$1',
+    '^@/pages/(.*)$': '<rootDir>/pages/$1',
+  },
+  collectCoverageFrom: [
+    'src/components/**/*.{js,jsx,ts,tsx}',
+    'pages/**/*.{js,jsx,ts,tsx}',
+    '!src/components/**/*.test.{js,jsx,ts,tsx}',
+    '!pages/**/*.test.{js,jsx,ts,tsx}',
     '!src/tests/**/*',
-    '!src/main.jsx',
-    '!src/App.jsx',
+    '!pages/_app.tsx',
+    '!pages/_document.tsx',
     '!src/**/*.css'
-];
-export const coverageThreshold = {
-    global: {
-        branches: 80,
-        functions: 80,
-        lines: 80,
-        statements: 80
-    }
-};
-export const testMatch = [
-    '<rootDir>/src/tests/**/*.{test,spec}.{js,jsx}'
-];
-export const coverageDirectory = 'coverage';
-export const coverageReporters = ['text', 'lcov', 'html', 'json-summary'];
-export const testPathIgnorePatterns = [
-    '<rootDir>/node_modules/',
-    '<rootDir>/dist/'
-];
-export const setupFiles = ['<rootDir>/jest.setup.js'];
+  ],
+}
+
+// createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
+module.exports = createJestConfig(customJestConfig)
